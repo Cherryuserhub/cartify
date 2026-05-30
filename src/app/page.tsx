@@ -22,6 +22,7 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [mounted, setMounted] = useState(false);
   const [category, setCategory] = useState("");
+  const categories = ["electronics", "fashion", "home"];
   const [wishlist, setWishlist] = useState<number[]>(() => {
   if (typeof window !== "undefined") {
     const savedWishlist = localStorage.getItem("wishlist");
@@ -150,7 +151,7 @@ useEffect(() => {
 
 </div>
 
-<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 mt-5">
+<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
   {products
     .filter((p) =>
       p.name.toLowerCase().includes(search.toLowerCase())
@@ -160,14 +161,46 @@ useEffect(() => {
     )
     .map((product) => (
       <ProductCard
-      key={product.id}
-       product={product}
-      onAdd={() => addToCart(product)}
-     isWishlisted={wishlist.includes(product.id)}
-    onWishlist={() => toggleWishlist(product.id)}
-/>
+        key={product.id}
+        product={product}
+        onAdd={() => addToCart(product)}
+        isWishlisted={wishlist.includes(product.id)}
+        onWishlist={() => toggleWishlist(product.id)}
+      />
     ))}
 </div>
+{categories.map((cat) => {
+  const filteredProducts = products
+    .filter((p) =>
+      p.name.toLowerCase().includes(search.toLowerCase())
+    )
+    .filter((p) => p.category === cat);
+
+  if (filteredProducts.length === 0) return null;
+
+  return (
+    <div key={cat} className="mb-10">
+      
+      {/* Category Title */}
+      <h2 className="text-2xl font-bold text-gray-800 mb-4 capitalize border-b pb-2">
+        {cat}
+      </h2>
+
+      {/* Products */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+        {filteredProducts.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            onAdd={() => addToCart(product)}
+            isWishlisted={wishlist.includes(product.id)}
+            onWishlist={() => toggleWishlist(product.id)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+})}
 
       {/* OVERLAY */}
       {isCartOpen && (
