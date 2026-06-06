@@ -138,36 +138,6 @@ useEffect(() => {
   />
 
   {/* CATEGORY FILTER */}
-  <select
-    value={category}
-    onChange={(e) => setCategory(e.target.value)}
-    className="flex-1 p-3 rounded-lg border border-gray-300 bg-white text-black shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-  >
-    <option value="">All Categories</option>
-    <option value="fashion">Fashion</option>
-    <option value="electronics">Electronics</option>
-    <option value="home">Home</option>
-  </select>
-
-</div>
-
-<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-  {products
-    .filter((p) =>
-      p.name.toLowerCase().includes(search.toLowerCase())
-    )
-    .filter((p) =>
-      category ? p.category === category : true
-    )
-    .map((product) => (
-      <ProductCard
-        key={product.id}
-        product={product}
-        onAdd={() => addToCart(product)}
-        isWishlisted={wishlist.includes(product.id)}
-        onWishlist={() => toggleWishlist(product.id)}
-      />
-    ))}
 </div>
 {categories.map((cat) => {
   const filteredProducts = products
